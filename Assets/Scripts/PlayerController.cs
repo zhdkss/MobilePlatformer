@@ -20,6 +20,7 @@ public class PlayerController : MonoBehaviour
     Animator anim;
     float inputX;
     bool isGrounded;
+    float fallSpeed;                          // скорость падения перед приземлением (для пыли)
     float coyoteTimer, jumpBufferTimer;
     Transform platform;                       // движущаяся платформа под ногами
     Vector3 lastPlatformPos;
@@ -70,7 +71,12 @@ public class PlayerController : MonoBehaviour
     void FixedUpdate()
     {
         Collider2D ground = Physics2D.OverlapCircle(groundCheck.position, groundRadius, groundLayer);
+        bool wasGrounded = isGrounded;
         isGrounded = ground != null;
+
+        // приземлились после заметного падения — облачко пыли
+        if (!wasGrounded && isGrounded && fallSpeed < -4f) Juice.Burst(Fx.Dust, groundCheck.position);
+        fallSpeed = rb.linearVelocity.y;
 
         // Стоим на движущейся платформе (кинематическое тело) — едем вместе с ней
         Transform current = null;
@@ -105,6 +111,7 @@ public class PlayerController : MonoBehaviour
         coyoteTimer = 0f;
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, stats.jumpForce);
         GameAudio.Play(Sfx.Jump);
+        Juice.Burst(Fx.Dust, groundCheck.position);
     }
 
     public bool FacingLeft => sr.flipX;   // пригодится для стрельбы

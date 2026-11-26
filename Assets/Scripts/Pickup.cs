@@ -13,6 +13,7 @@ public class Pickup : MonoBehaviour
         else CoinCounter.Instance.Add(stats.scoreValue);
 
         GameAudio.Play(Sfx.Pickup);
+        Juice.Burst(isHeart ? Fx.Heart : Fx.Pickup, transform.position);
         Destroy(gameObject);
     }
 }

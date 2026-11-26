@@ -75,6 +75,14 @@ public class LevelManager : MonoBehaviour
         SaveSystem.Save();
 
         GameAudio.Play(Sfx.Win);
+        GameObject player = GameObject.FindWithTag("Player");
+        if (player != null) Juice.Burst(Fx.Win, player.transform.position);
+        StartCoroutine(LoadNextLater());       // даём увидеть конфетти
+    }
+
+    System.Collections.IEnumerator LoadNextLater()
+    {
+        yield return new WaitForSecondsRealtime(0.8f);
         SceneLoader.LoadNext();
     }
 

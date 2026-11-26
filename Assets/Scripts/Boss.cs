@@ -59,6 +59,10 @@ public class Boss : MonoBehaviour
     {
         hp--;
         GameAudio.Play(Sfx.BossHit);
+        Juice.Burst(Fx.BossHit, transform.position);
+        Juice.Flash(sr != null ? sr : GetComponentInChildren<SpriteRenderer>());
+        Juice.Shake(true);
+        Juice.HitStop();
         hpBar.value = (float)hp / stats.maxHp;
         if (hp <= 0)
         {
