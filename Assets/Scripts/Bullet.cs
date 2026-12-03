@@ -15,6 +15,9 @@ public class Bullet : MonoBehaviour
         Enemy enemy = other.GetComponent<Enemy>();
         if (enemy != null){
             GameAudio.Play(Sfx.Death);
+            Juice.Burst(Fx.Death, enemy.transform.position);
+            Juice.Shake(false);
+            Juice.HitStop();
             Destroy(enemy.gameObject);
             Destroy(gameObject);
 

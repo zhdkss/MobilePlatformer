@@ -28,9 +28,13 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int amount)
     {
-        if (invincible) return;              // ещё мигаем — урон не проходит
+        if (invincible || dead) return;      // ещё мигаем — урон не проходит
         hp -= amount;
         GameAudio.Play(Sfx.Hit);
+        Juice.Burst(Fx.Hit, transform.position);
+        Juice.Flash(sr);
+        Juice.Shake(true);
+        Juice.HitStop();
         UpdateHearts();
         if (hp <= 0) { Die(); return; }
         StartCoroutine(Invincibility());
@@ -38,8 +42,19 @@ public class PlayerHealth : MonoBehaviour
 
     void Die()
     {
+        if (dead) return;
         dead = true;
         GameAudio.Play(Sfx.Lose);
+        Juice.Burst(Fx.Death, transform.position);
+        Juice.Shake(true);
+        StopAllCoroutines();
+        sr.enabled = false;                  // герой "лопнул", частицы видны полсекунды
+        StartCoroutine(RestartLater());
+    }
+
+    IEnumerator RestartLater()
+    {
+        yield return new WaitForSecondsRealtime(0.6f);
         SceneLoader.Restart();
     }
 

@@ -15,6 +15,9 @@ public class Enemy : MonoBehaviour
         {
             playerRb.linearVelocity = new Vector2(playerRb.linearVelocity.x, stats.stompBounce);
             GameAudio.Play(Sfx.Death);
+            Juice.Burst(Fx.Death, transform.position);
+            Juice.Shake(false);
+            Juice.HitStop();
             Destroy(gameObject);
         }
         else

@@ -81,3 +81,26 @@ What I asked the AI agent, what went wrong, what I changed and why.
 - 2026-11-26  My mistake: I typed the exposed parameter names (`MusicVol`, `SFXVol`) into the mixer group names, so the
   "Audio 1" menu could not find the groups `Music` and `SFX`. I renamed the groups back and renamed the parameters.
 - 2026-11-26  Mix: set the Music lowpass to 22000 Hz in `Normal` and 800 Hz in `Paused`, Master -6 dB in `Paused`.
+
+## Week 13 — Assignment 13: juice pass
+
+- 2026-11-26  Asked the agent (Claude Code) for game feel. It wrote `JuiceConfig` (all effect numbers in
+  `Assets/Resources`) and `JuiceManager` (one object, `DontDestroyOnLoad`) with a static `Juice` API, the same
+  pattern as `AudioManager`. Gameplay scripts call `Juice.Burst(Fx.X, pos)` next to `GameAudio.Play`.
+- 2026-11-26  Particles on 7 events: player hit, enemy death, gem pickup, heart pickup, jump/landing dust,
+  boss hit, win confetti. Particle systems are built once in code and reused with `Emit`, no Instantiate per hit.
+- 2026-11-26  Hit flash: my own Shader Graph `HitFlash` (`_FlashAmount` lerps the sprite to white). The agent sets
+  it with a `MaterialPropertyBlock`, so no new material is created on every hit.
+- 2026-11-26  Hit stop 0.05 s sets `timeScale` to 0.02, not 0, and only restores 1 if the game is not paused,
+  so it never breaks the pause menu. Screen shake: small on enemy kill, strong on player hit and boss hit.
+- 2026-11-26  Post-processing from a URP Volume made by code on every scene: bloom 0.6, contrast +10,
+  saturation +15, vignette 0.25. Soft values so the effects never hide enemies or the on-screen controls.
+- 2026-11-26  Decision: win and death now wait 0.6–0.8 s (real time) before loading the scene, otherwise the
+  particles were never visible. `targetFrameRate = 60`, because iOS runs at 30 by default.
+- 2026-11-26  An "FX ON/OFF" button and an FPS counter at the bottom of the screen, for the before/after video
+  and the FPS screenshot on the phone.
+
+<!-- TODO (Dias): after testing on the phone, add 1-3 lines: what the agent got wrong and what you changed, e.g.
+- 2026-12-xx  Bloom made ... too bright: intensity 0.6 -> ...
+- 2026-12-xx  FPS on my iPhone with all effects: ...
+-->
