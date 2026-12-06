@@ -32,6 +32,8 @@ public static class Loc
         { "YOU WIN!",            new[] { "СІЗ ЖЕҢДІҢІЗ!",           "ПОБЕДА!",            "YOU WIN!" } },
         { "FX ON",               new[] { "FX ҚОС",                  "FX ВКЛ",             "FX ON" } },
         { "FX OFF",              new[] { "FX ӨШІР",                 "FX ВЫКЛ",            "FX OFF" } },
+        { "WATCH AD: +1 HEART",  new[] { "ЖАРНАМА: +1 ЖҮРЕК",       "РЕКЛАМА: +1 СЕРДЦЕ", "WATCH AD: +1 HEART" } },
+        { "PRIVACY POLICY",      new[] { "ҚҰПИЯЛЫЛЫҚ САЯСАТЫ",      "КОНФИДЕНЦИАЛЬНОСТЬ", "PRIVACY POLICY" } },
         { "LOCKED",              new[] { "ЖАБЫҚ",                   "ЗАКРЫТО",            "LOCKED" } },
         { "LEVEL {0}",           new[] { "{0}-ДЕҢГЕЙ",              "УРОВЕНЬ {0}",        "LEVEL {0}" } },
         { "BEST SCORE: {0}",     new[] { "РЕКОРД: {0}",             "РЕКОРД: {0}",        "BEST SCORE: {0}" } },

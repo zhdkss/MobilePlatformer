@@ -14,7 +14,8 @@ public class SceneLoader : MonoBehaviour
     public static void LoadNext()
     {
         int next = SceneManager.GetActiveScene().buildIndex + 1;
-        SceneManager.LoadScene(next);       // Level1 → Level2 → Level3_Boss → Win
+        // между уровнями может показаться реклама (не чаще раза в 3 минуты), потом грузим следующий
+        AdManager.ShowInterstitialThen(() => SceneManager.LoadScene(next));   // Level1 → Level2 → Level3_Boss → Win
     }
 
     public static void Restart()

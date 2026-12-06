@@ -33,6 +33,9 @@ public static class LocalizationBoot
             else if (n.StartsWith("btn_jump")) image.gameObject.AddComponent<LocalizedSprite>().Init("btn_jump");
         }
 
+        PauseMenu pause = Object.FindAnyObjectByType<PauseMenu>(FindObjectsInactive.Include);
+        if (pause != null) RewardedHeartButton.Add(pause);
+
         MainMenuController menu = Object.FindAnyObjectByType<MainMenuController>();
         if (menu != null) AddLanguageButton(menu);
     }
@@ -46,12 +49,20 @@ public static class LocalizationBoot
         area.transform.SetParent(panel.parent, false);
         area.transform.SetSiblingIndex(panel.GetSiblingIndex());     // панели меню рисуются поверх
 
-        GameObject go = new GameObject("LanguageButton", typeof(RectTransform), typeof(Image), typeof(Button));
-        go.transform.SetParent(area.transform, false);
+        MakeButton(area.transform, menu, "LanguageButton", new Vector2(-40f, -40f), null, Loc.Next);
+        MakeButton(area.transform, menu, "PolicyButton", new Vector2(-40f, -180f), "PRIVACY POLICY",
+            () => Application.OpenURL(AppLinks.PrivacyPolicy));
+    }
+
+    // key == null: кнопка языка (на ней всегда название текущего языка)
+    static void MakeButton(Transform parent, MainMenuController menu, string name, Vector2 pos, string key, System.Action onClick)
+    {
+        GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+        go.transform.SetParent(parent, false);
         RectTransform rt = (RectTransform)go.transform;
         rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
-        rt.anchoredPosition = new Vector2(-40f, -40f);
-        rt.sizeDelta = new Vector2(240f, 120f);
+        rt.anchoredPosition = pos;
+        rt.sizeDelta = key == null ? new Vector2(240f, 120f) : new Vector2(420f, 100f);
         go.GetComponent<Image>().color = new Color(1f, 0.38f, 0f);
 
         GameObject textGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -63,18 +74,19 @@ public static class LocalizationBoot
 
         TMP_Text label = textGo.GetComponent<TMP_Text>();
         label.font = menu.bestScoreLabel.font;
-        label.fontSize = 44f;
+        label.fontSize = key == null ? 44f : 30f;
         label.color = Color.white;
         label.alignment = TextAlignmentOptions.Center;
         label.raycastTarget = false;
         Loc.Fit(label);
-        label.text = Loc.ButtonName;
+        if (key != null) textGo.AddComponent<LocalizedText>().Init(key);
+        else label.text = Loc.ButtonName;
 
         Button button = go.GetComponent<Button>();
         button.onClick.AddListener(() =>
         {
-            Loc.Next();
-            label.text = Loc.ButtonName;
+            onClick();
+            if (key == null) label.text = Loc.ButtonName;
         });
         AudioManager.AddClick(button);
     }
