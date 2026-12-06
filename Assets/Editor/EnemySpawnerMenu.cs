@@ -10,7 +10,7 @@ public static class EnemySpawnerMenu
     const string FireballPrefab = "Assets/Prefabs/Fireball.prefab";
 
     [MenuItem("Tools/Gem Runner/Add Patroller")]
-    static void AddPatroller()
+    internal static void AddPatroller()
     {
         GameObject go = CreateEnemy("Patroller", 15, new Color(1f, 0.85f, 0.85f));
         PatrollerEnemy e = go.AddComponent<PatrollerEnemy>();
@@ -23,7 +23,7 @@ public static class EnemySpawnerMenu
     }
 
     [MenuItem("Tools/Gem Runner/Add Shooter")]
-    static void AddShooter()
+    internal static void AddShooter()
     {
         GameObject go = CreateEnemy("Shooter", 11, Color.white);
         ShooterEnemy e = go.AddComponent<ShooterEnemy>();
@@ -45,7 +45,7 @@ public static class EnemySpawnerMenu
     }
 
     [MenuItem("Tools/Gem Runner/Add Charger")]
-    static void AddCharger()
+    internal static void AddCharger()
     {
         GameObject go = CreateEnemy("Charger", 21, new Color(1f, 0.8f, 0.6f));
         ChargerEnemy e = go.AddComponent<ChargerEnemy>();
