@@ -139,3 +139,5 @@ What I asked the AI agent, what went wrong, what I changed and why.
   Cause 2: enemies move with `transform`, so physics never stops them and the old wall check started at the centre
   of the body, which is wider than the check. New `EnemyBase.CanStep` checks wall at chest and feet height and a
   cliff ahead, and uses the body width and the step length. Patroller, its lunge and Charger use it.
+
+- Player collider shrunk to 0.85x1.2 (was 1.33x1.33) so the character fits through a one-tile gap; the boss now stops at walls instead of sliding through them (Boss.cs raycast).
