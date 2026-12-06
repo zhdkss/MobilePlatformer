@@ -16,6 +16,6 @@ MonoBehaviour:
   levelName: LEVEL 1
   sceneName: Level1
   timeLimit: 120
-  gemsToExit: 3
+  gemsToExit: 10
   spawns: []
   nextLevel: {fileID: 11400000, guid: 30b0fc33cd49aea41a539c26de80c37c, type: 2}

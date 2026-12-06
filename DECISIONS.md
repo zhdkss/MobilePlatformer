@@ -121,10 +121,13 @@ What I asked the AI agent, what went wrong, what I changed and why.
 - 2026-12-06  My bug report: the bullet flew through walls. Cause: the bullet is a trigger and only knew about
   enemies. Agent fix: bullets and enemy fireballs now disappear on the `Ground` layer. It first also checked spikes
   (they have `destroyOnHit` too, and sit on the ground), so I made the check apply only to flying objects.
-- 2026-12-06  I asked for better levels. The agent could not look at the scenes, so it read the tilemaps from the
-  scene files and wrote `Tools > Gem Runner > Release 2`: new platforms, gem arcs over pits, hearts, spikes, 5 new
-  enemies and moving platforms (the player script already supported them). Level 2 had a 6-tile pit that is wider
-  than one jump, so I asked for a moving platform there. I test and move anything that looks wrong.
+- 2026-12-06  I asked for better levels. First the agent wrote an editor menu that added platforms and enemies, but I
+  did not like it and asked for the levels to be made directly in the Tilemap, not by a ready script. I threw that menu
+  away. The agent then rebuilt the tilemaps of all 3 levels in the scene files with grass edge tiles, dirt under the
+  grass, stairs, floating platforms and terraces, and placed gems in arcs over pits, hearts, spikes and enemies by hand.
+  Jump limits (about 2.8 tiles up, 5 tiles across) decided every step height and gap. Level 2 has a 6-tile pit that
+  is wider than one jump, so it gets a moving platform (a new `MovingPlatform` script on the Ground layer, because the old
+  animated one was not on the ground layer and the player could not stand on it).
 - 2026-12-06  Ads: AdMob SDK 11.7.0 from OpenUPM, only Google TEST ids (`AdIds`). Banner only in the main menu,
   interstitial only when a level ends and at most once per 180 s, rewarded button in the pause menu: the heart is
   given inside the reward callback, never on click. In the editor the ads are mocked, on Android they are real.
