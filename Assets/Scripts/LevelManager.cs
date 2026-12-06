@@ -84,7 +84,7 @@ public class LevelManager : MonoBehaviour
 
     System.Collections.IEnumerator LoadNextLater()
     {
-        yield return new WaitForSecondsRealtime(0.8f);
+        yield return new WaitForSecondsRealtime(0.3f);
         SceneLoader.LoadNext();
     }
 

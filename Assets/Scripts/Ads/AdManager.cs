@@ -174,7 +174,7 @@ public class AdManager : MonoBehaviour
     {
         if (mockBusy || !CooldownPassed()) return false;
         lastInterstitialTime = Time.realtimeSinceStartup;
-        StartCoroutine(MockAd("INTERSTITIAL", 2f, next));
+        StartCoroutine(MockAd("INTERSTITIAL", 1f, next));
         return true;
     }
 
