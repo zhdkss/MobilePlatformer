@@ -60,6 +60,7 @@ public static class SaveSystem
         data.musicVolume = Mathf.Clamp01(data.musicVolume);
         data.sfxVolume = Mathf.Clamp01(data.sfxVolume);
         data.bestScore = Mathf.Max(0, data.bestScore);
+        if (data.language == null) data.language = "";
     }
 
     public static bool IsUnlocked(int levelNumber)
@@ -91,17 +92,25 @@ public static class SaveSystem
         Save();
     }
 
+    public static void SetLanguage(string code)
+    {
+        Data.language = code;
+        Save();
+    }
+
     public static void ApplySettings()
     {
         if (AudioManager.Instance != null) AudioManager.Instance.ApplyVolumes();
     }
 
-    // Сброс прогресса: настройки (громкость) остаются
+    // Сброс прогресса: настройки (громкость, язык) остаются
     public static void ResetProgress()
     {
         float music = Data.musicVolume;
         float sfx = Data.sfxVolume;
+        string language = Data.language;
         data = new SaveData();
+        data.language = language;
         data.musicVolume = music;
         data.sfxVolume = sfx;
         Save();

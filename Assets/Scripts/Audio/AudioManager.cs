@@ -113,6 +113,14 @@ public class AudioManager : MonoBehaviour
 
     void PlayClick() { PlaySfx(Sfx.Click); }
 
+    // для кнопок, созданных кодом после загрузки сцены
+    public static void AddClick(Button button)
+    {
+        if (Instance == null) return;
+        button.onClick.RemoveListener(Instance.PlayClick);
+        button.onClick.AddListener(Instance.PlayClick);
+    }
+
     // ---------- звуки ----------
 
     public void PlaySfx(Sfx sfx)

@@ -22,8 +22,13 @@ public class MainMenuController : MonoBehaviour
         sfxSlider.SetValueWithoutNotify(SaveSystem.Data.sfxVolume);
         levelSelectPanel.SetActive(false);
         confirmPanel.SetActive(false);
+        foreach (TMP_Text label in levelLabels) Loc.Fit(label);
+        Loc.Fit(bestScoreLabel);
+        Loc.Changed += Refresh;
         Refresh();
     }
+
+    void OnDestroy() { Loc.Changed -= Refresh; }
 
     // Закрытые уровни серые и не нажимаются
     void Refresh()
@@ -32,9 +37,9 @@ public class MainMenuController : MonoBehaviour
         {
             bool open = SaveSystem.IsUnlocked(levels[i].levelNumber);
             levelButtons[i].interactable = open;
-            levelLabels[i].text = open ? levels[i].levelName : "LOCKED";
+            levelLabels[i].text = open ? Loc.Get("LEVEL {0}", levels[i].levelNumber) : Loc.Get("LOCKED");
         }
-        bestScoreLabel.text = "BEST SCORE: " + SaveSystem.Data.bestScore;
+        bestScoreLabel.text = Loc.Get("BEST SCORE: {0}", SaveSystem.Data.bestScore);
     }
 
     public void OpenLevelSelect() { Refresh(); levelSelectPanel.SetActive(true); }

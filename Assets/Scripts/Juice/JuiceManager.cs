@@ -305,7 +305,8 @@ public class JuiceManager : MonoBehaviour
         float x = Screen.width / 2f;
 
         GUI.Label(new Rect(x - h * 3.2f, y, h * 3f, h), Mathf.RoundToInt(fps) + " FPS", labelStyle);
-        if (GUI.Button(new Rect(x + h * 0.2f, y, h * 3f, h), Juice.On ? "FX ON" : "FX OFF", buttonStyle))
+        if (!Debug.isDebugBuild) return;   // в релизной сборке остаётся только FPS
+        if (GUI.Button(new Rect(x + h * 0.2f, y, h * 3f, h), Loc.Get(Juice.On ? "FX ON" : "FX OFF"), buttonStyle))
         {
             Juice.On = !Juice.On;
             ApplyOn();
