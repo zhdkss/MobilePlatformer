@@ -1,0 +1,16 @@
+Name (10/30): Gem Runner
+Short (75/80): Run, jump and shoot through 3 pixel levels. Collect gems and beat the boss!
+
+Gem Runner is a fast pixel platformer made for your phone.
+
+Run and jump across floating platforms, ride moving platforms, dodge spikes and shoot enemies. Every level has its own gem goal: collect enough gems to open the exit. At the end of the last level a fire-throwing boss is waiting.
+
+FEATURES
+- 3 handmade levels: green hills, a danger zone and a boss fight
+- 4 enemy types: walkers, patrollers, shooters and chargers
+- Comfortable touch controls: joystick, jump and fire buttons
+- Juicy effects: particles, screen shake and hit flash
+- Progress and best score are saved on your phone
+- Fully translated: English, Russian and Kazakh
+
+The game contains ads. A rewarded video is always optional and gives you an extra heart.

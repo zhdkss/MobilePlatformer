@@ -118,3 +118,15 @@ What I asked the AI agent, what went wrong, what I changed and why.
   off instead of destroyed.
 - 2026-12-04  For the Profiler before/after: a menu toggle turns pooling off in the editor, holding F fires every
   frame, and the marker `GemRunner.Fire` shows GC Alloc of one shot.
+- 2026-12-06  My bug report: the bullet flew through walls. Cause: the bullet is a trigger and only knew about
+  enemies. Agent fix: bullets and enemy fireballs now disappear on the `Ground` layer. It first also checked spikes
+  (they have `destroyOnHit` too, and sit on the ground), so I made the check apply only to flying objects.
+- 2026-12-06  I asked for better levels. The agent could not look at the scenes, so it read the tilemaps from the
+  scene files and wrote `Tools > Gem Runner > Release 2`: new platforms, gem arcs over pits, hearts, spikes, 5 new
+  enemies and moving platforms (the player script already supported them). Level 2 had a 6-tile pit that is wider
+  than one jump, so I asked for a moving platform there. I test and move anything that looks wrong.
+- 2026-12-06  Ads: AdMob SDK 11.7.0 from OpenUPM, only Google TEST ids (`AdIds`). Banner only in the main menu,
+  interstitial only when a level ends and at most once per 180 s, rewarded button in the pause menu: the heart is
+  given inside the reward callback, never on click. In the editor the ads are mocked, on Android they are real.
+- 2026-12-06  Privacy policy: `docs/privacy-policy.html` (GitHub Pages), linked from the main menu. The contact is a
+  GitHub issues link, not my email. Keystore files are in `.gitignore`; I type the keystore password myself.
