@@ -21,4 +21,5 @@ public class PlayerStats : ScriptableObject
     [Header("Стрельба")]
     public float bulletSpeed = 12f;
     public float bulletLife = 2f;
+    public float fireCooldown = 0.35f;      // пауза между выстрелами игрока, секунд
 }

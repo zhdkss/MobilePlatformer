@@ -50,9 +50,7 @@ public class Boss : MonoBehaviour
     void Shoot()
     {
         Vector2 dir = (player.position - firePoint.position).normalized;
-        GameObject f = Instantiate(fireballPrefab, firePoint.position, Quaternion.identity);
-        f.GetComponent<Rigidbody2D>().linearVelocity = dir * stats.fireballSpeed;
-        Destroy(f, stats.fireballLife);
+        Pool.Fire(fireballPrefab, firePoint.position, dir * stats.fireballSpeed, stats.fireballLife);
     }
 
     public void TakeHit()

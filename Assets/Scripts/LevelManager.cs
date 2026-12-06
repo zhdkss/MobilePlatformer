@@ -29,9 +29,11 @@ public class LevelManager : MonoBehaviour
             timerLabel = null;
         }
 
+        if (timerLabel != null) Loc.Fit(timerLabel);
+
         foreach (EnemySpawn spawn in data.spawns)
             if (spawn.prefab != null)
-                Instantiate(spawn.prefab, spawn.position, Quaternion.identity);
+                Pool.Spawn(spawn.prefab, spawn.position);
     }
 
     void Update()
@@ -57,7 +59,7 @@ public class LevelManager : MonoBehaviour
         int missing = data.gemsToExit - CoinCounter.Instance.Gems;
         if (missing > 0)
         {
-            if (timerLabel) timerLabel.text = "NEED " + missing + " GEMS";
+            if (timerLabel) timerLabel.text = Loc.Get("NEED {0} GEMS", missing);
             messageTimer = messageTime;
             return;
         }

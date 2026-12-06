@@ -4,11 +4,13 @@ public class Bullet : MonoBehaviour
 {
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (!gameObject.activeSelf) return;      // уже вернулась в пул
+
         Boss boss = other.GetComponent<Boss>();
         if (boss != null)
         {
             boss.TakeHit();
-            Destroy(gameObject);
+            Pool.Despawn(gameObject);
             return;
         }
 
@@ -18,8 +20,8 @@ public class Bullet : MonoBehaviour
             Juice.Burst(Fx.Death, enemy.transform.position);
             Juice.Shake(false);
             Juice.HitStop();
-            Destroy(enemy.gameObject);
-            Destroy(gameObject);
+            Pool.Despawn(enemy.gameObject);
+            Pool.Despawn(gameObject);
 
         }
     }

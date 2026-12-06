@@ -6,7 +6,7 @@ public class Enemy : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag("Player")) return;
+        if (!gameObject.activeSelf || !other.CompareTag("Player")) return;
 
         Rigidbody2D playerRb = other.GetComponent<Rigidbody2D>();
 
@@ -18,7 +18,7 @@ public class Enemy : MonoBehaviour
             Juice.Burst(Fx.Death, transform.position);
             Juice.Shake(false);
             Juice.HitStop();
-            Destroy(gameObject);
+            Pool.Despawn(gameObject);
         }
         else
         {

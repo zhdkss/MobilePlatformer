@@ -104,3 +104,17 @@ What I asked the AI agent, what went wrong, what I changed and why.
 - 2026-12-xx  Bloom made ... too bright: intensity 0.6 -> ...
 - 2026-12-xx  FPS on my iPhone with all effects: ...
 -->
+
+
+## Week 14 — Assignment 14–15: release sprint
+
+- 2026-12-04  Asked the agent (Claude Code) to start the release sprint with kz/ru/en and object pooling.
+  It checked `PressStart2P-Regular.ttf` and found all Kazakh letters in it, so the font stays the same.
+- 2026-12-04  Localization: one table in `Loc` (key = English text), the language is saved in `save.json`
+  (version 3) and kept on progress reset. Labels are found automatically on every scene load, texts shrink to fit,
+  and the language button in the main menu is created by code.
+- 2026-12-04  Pooling: `UnityEngine.Pool.ObjectPool` per prefab for bullets and fireballs. Particles were already
+  reused with `Emit`. Level enemies are placed in the scenes and never respawn, so on death they are only switched
+  off instead of destroyed.
+- 2026-12-04  For the Profiler before/after: a menu toggle turns pooling off in the editor, holding F fires every
+  frame, and the marker `GemRunner.Fire` shows GC Alloc of one shot.

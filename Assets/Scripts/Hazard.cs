@@ -7,9 +7,10 @@ public class Hazard : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (!gameObject.activeSelf) return;      // уже вернулся в пул
         PlayerHealth player = other.GetComponent<PlayerHealth>();
         if (player == null) return;
         player.TakeDamage(damage);
-        if (destroyOnHit) Destroy(gameObject);
+        if (destroyOnHit) Pool.Despawn(gameObject);
     }
 }

@@ -20,12 +20,28 @@ public class PlayerShooter : MonoBehaviour
 
     void OnDisable() { attackAction.action.performed -= Shoot; }
 
+    float nextShotTime;
+
+    // кнопка игрока: не чаще, чем раз в fireCooldown секунд
     void Shoot(InputAction.CallbackContext ctx)
     {
+        if (Time.time < nextShotTime) return;
+        nextShotTime = Time.time + stats.fireCooldown;
+        Fire();
+    }
+
+#if UNITY_EDITOR
+    // Нагрузочный тест для Profiler: держи F в Play — выстрел каждый кадр
+    void Update()
+    {
+        if (Keyboard.current != null && Keyboard.current.fKey.isPressed) Fire();
+    }
+#endif
+
+    void Fire()
+    {
         float dir = controller.FacingLeft ? -1f : 1f;
-        GameObject b = Instantiate(bulletPrefab, firePoint.position, Quaternion.identity);
-        b.GetComponent<Rigidbody2D>().linearVelocity = new Vector2(dir * stats.bulletSpeed, 0);
-        Destroy(b, stats.bulletLife);
+        Pool.Fire(bulletPrefab, firePoint.position, new Vector2(dir * stats.bulletSpeed, 0), stats.bulletLife);
         GameAudio.Play(Sfx.Shoot);
     }
 }

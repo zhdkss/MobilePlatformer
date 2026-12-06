@@ -75,9 +75,7 @@ public class ShooterEnemy : EnemyBase
     void Shoot()
     {
         Vector3 from = firePoint ? firePoint.position : transform.position;
-        GameObject p = Instantiate(projectilePrefab, from, Quaternion.identity);
-        p.GetComponent<Rigidbody2D>().linearVelocity = aimDir * stats.attackSpeed;
-        Destroy(p, stats.projectileLife);
+        Pool.Fire(projectilePrefab, from, aimDir * stats.attackSpeed, stats.projectileLife);
         GameAudio.Play(Sfx.Shoot);
 
         SetState(State.Cooldown);
