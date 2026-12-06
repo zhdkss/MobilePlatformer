@@ -133,3 +133,9 @@ What I asked the AI agent, what went wrong, what I changed and why.
   given inside the reward callback, never on click. In the editor the ads are mocked, on Android they are real.
 - 2026-12-06  Privacy policy: `docs/privacy-policy.html` (GitHub Pages), linked from the main menu. The contact is a
   GitHub issues link, not my email. Keystore files are in `.gitignore`; I type the keystore password myself.
+- 2026-12-06  My bug report: the player does not fit into a gap of one block, and enemies sometimes walk through
+  walls. Cause 1: the player is 1.33 tall and wide, but I built floating platforms with 1 tile of space under them.
+  The agent changed them to solid 2-tile blocks and wrote a check that finds any 1-tile gap in the tile map.
+  Cause 2: enemies move with `transform`, so physics never stops them and the old wall check started at the centre
+  of the body, which is wider than the check. New `EnemyBase.CanStep` checks wall at chest and feet height and a
+  cliff ahead, and uses the body width and the step length. Patroller, its lunge and Charger use it.

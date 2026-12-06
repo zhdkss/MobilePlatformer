@@ -80,7 +80,11 @@ public class PatrollerEnemy : EnemyBase
         }
 
         Face(targetX > transform.position.x ? 1 : -1);
-        MoveToX(targetX, stats.patrolSpeed);
+        if (!MoveToX(targetX, stats.patrolSpeed))
+        {
+            pointIndex = (pointIndex + 1) % points.Length;   // упёрся в стену или обрыв: идёт к другой точке
+            waitTimer = 0f;
+        }
     }
 
     void Chase()
@@ -116,6 +120,7 @@ public class PatrollerEnemy : EnemyBase
     {
         // направление рывка зафиксировано в момент замаха (facing в WindUp не менялся)
         float step = stats.attackSpeed * Time.deltaTime;
+        if (!CanStep(facing, step)) { SetState(State.Cooldown); return; }   // рывок останавливается у стены и обрыва
         float x = transform.position.x + facing * step;
         x = Mathf.Clamp(x, minX - stats.chaseLeash, maxX + stats.chaseLeash);
         transform.position = new Vector3(x, transform.position.y, transform.position.z);
@@ -131,9 +136,14 @@ public class PatrollerEnemy : EnemyBase
         SetState(CanSeePlayer() ? State.Chase : State.Patrol);
     }
 
-    void MoveToX(float targetX, float speed)
+    // false, если шаг заблокирован стеной или обрывом
+    bool MoveToX(float targetX, float speed)
     {
-        float x = Mathf.MoveTowards(transform.position.x, targetX, speed * Time.deltaTime);
+        float step = speed * Time.deltaTime;
+        int dir = targetX > transform.position.x ? 1 : -1;
+        if (!CanStep(dir, step)) return false;
+        float x = Mathf.MoveTowards(transform.position.x, targetX, step);
         transform.position = new Vector3(x, transform.position.y, transform.position.z);
+        return true;
     }
 }

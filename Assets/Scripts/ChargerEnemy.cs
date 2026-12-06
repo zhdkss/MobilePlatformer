@@ -74,18 +74,14 @@ public class ChargerEnemy : EnemyBase
     {
         Vector2 dir = new Vector2(facing, 0f);
 
-        // стена впереди или обрыв под ногами — останавливаемся
-        bool wall = Physics2D.Raycast(transform.position, dir, wallCheckDistance, obstacleMask);
-        Vector2 ahead = (Vector2)transform.position + dir * wallCheckDistance;
-        bool ground = Physics2D.Raycast(ahead, Vector2.down, groundCheckDistance, obstacleMask);
-
-        if (wall || !ground || travelled >= stats.attackDistance)
+        // стена впереди или обрыв под ногами — останавливаемся (проверка с учётом ширины тела и длины шага)
+        float step = stats.attackSpeed * Time.deltaTime;
+        if (!CanStep(facing, step) || travelled >= stats.attackDistance)
         {
             SetState(State.Recover);
             return;
         }
 
-        float step = stats.attackSpeed * Time.deltaTime;
         transform.position += new Vector3(facing * step, 0f, 0f);
         travelled += step;
     }

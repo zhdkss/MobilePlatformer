@@ -17,6 +17,11 @@ public abstract class EnemyBase : MonoBehaviour
     [Header("Спрайт")]
     public bool spriteFacesRight = true;            // куда смотрит картинка без flipX
 
+    [Header("Стены и обрывы")]
+    public float bodyHalfWidth = 0.7f;              // полуширина тела (спрайт 1.33)
+    public float bodyCenterY = 0.65f;               // высота центра тела над точкой ног
+    public float cliffCheckDistance = 1.6f;         // насколько глубоко ищем землю впереди
+
     protected Transform player;
     protected SpriteRenderer sr;
     protected float stateTimer;                     // сколько секунд мы в текущем состоянии
@@ -54,6 +59,20 @@ public abstract class EnemyBase : MonoBehaviour
     {
         Vector3 v = Camera.main.WorldToViewportPoint(transform.position);
         return v.x > 0f && v.x < 1f && v.y > 0f && v.y < 1f;
+    }
+
+    // Можно ли сделать шаг длиной step в сторону dir: нет стены перед телом и есть земля под ногами впереди.
+    // Враги двигаются через transform, физика их не останавливает, поэтому проверяем сами.
+    protected bool CanStep(int dir, float step)
+    {
+        if (dir == 0) return true;
+        Vector2 center = (Vector2)transform.position + Vector2.up * bodyCenterY;
+        Vector2 d = new Vector2(dir, 0f);
+        float reach = bodyHalfWidth + step + 0.05f;
+        if (Physics2D.Raycast(center, d, reach, obstacleMask)) return false;                         // стена на высоте груди
+        if (Physics2D.Raycast(center + Vector2.down * 0.5f, d, reach, obstacleMask)) return false;    // и у самых ног
+        Vector2 ahead = center + d * (bodyHalfWidth + step);
+        return Physics2D.Raycast(ahead, Vector2.down, cliffCheckDistance, obstacleMask);              // обрыв
     }
 
     protected void Face(int dir)
