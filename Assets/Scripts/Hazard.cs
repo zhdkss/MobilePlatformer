@@ -9,7 +9,12 @@ public class Hazard : MonoBehaviour
     {
         if (!gameObject.activeSelf) return;      // уже вернулся в пул
         PlayerHealth player = other.GetComponent<PlayerHealth>();
-        if (player == null) return;
+        if (player == null)
+        {
+            // летящий огненный шар (у него есть Rigidbody2D) разбивается о стену; шипы стоят на земле и не трогаются
+            if (destroyOnHit && Bullet.IsGround(other) && GetComponent<Rigidbody2D>() != null) Pool.Despawn(gameObject);
+            return;
+        }
         player.TakeDamage(damage);
         if (destroyOnHit) Pool.Despawn(gameObject);
     }
