@@ -192,7 +192,7 @@ public class AdManager : MonoBehaviour
 
     void OnGUI()
     {
-        int h = Mathf.Max(40, Screen.height / 12);
+        int h = Mathf.Max(40, Mathf.RoundToInt(Screen.height * 0.12f));   // как настоящий баннер 50dp в горизонтальном режиме
         if (mockBanner) GUI.Box(new Rect(0, Screen.height - h, Screen.width, h), "TEST BANNER (editor mock)");
         if (mockTitle != null) GUI.Box(new Rect(0, 0, Screen.width, Screen.height), "TEST " + mockTitle + " AD (editor mock)");
     }

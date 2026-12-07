@@ -44,25 +44,23 @@ public static class LocalizationBoot
     {
         Transform panel = menu.levelSelectPanel.transform;
 
-        // слой на весь экран с SafeArea, чтобы кнопка не попала под "чёлку"
-        GameObject area = new GameObject("LanguageArea", typeof(RectTransform), typeof(SafeArea));
-        area.transform.SetParent(panel.parent, false);
-        area.transform.SetSiblingIndex(panel.GetSiblingIndex());     // панели меню рисуются поверх
-
-        MakeButton(area.transform, menu, "LanguageButton", new Vector2(-40f, -40f), null, Loc.Next);
-        MakeButton(area.transform, menu, "PolicyButton", new Vector2(-40f, -180f), "PRIVACY POLICY",
-            () => Application.OpenURL(AppLinks.PrivacyPolicy));
+        // Правый столбец меню, над кнопкой сброса: не закрывает название и не попадает под баннер внизу
+        Transform parent = panel.parent;
+        int index = panel.GetSiblingIndex();                          // панели меню рисуются поверх
+        MakeButton(parent, menu, "LanguageButton", new Vector2(640f, 130f), null, Loc.Next).SetSiblingIndex(index);
+        MakeButton(parent, menu, "PolicyButton", new Vector2(640f, -20f), "PRIVACY POLICY",
+            () => Application.OpenURL(AppLinks.PrivacyPolicy)).SetSiblingIndex(index + 1);
     }
 
     // key == null: кнопка языка (на ней всегда название текущего языка)
-    static void MakeButton(Transform parent, MainMenuController menu, string name, Vector2 pos, string key, System.Action onClick)
+    static Transform MakeButton(Transform parent, MainMenuController menu, string name, Vector2 pos, string key, System.Action onClick)
     {
         GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
         go.transform.SetParent(parent, false);
         RectTransform rt = (RectTransform)go.transform;
-        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
+        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);   // как остальные кнопки меню
         rt.anchoredPosition = pos;
-        rt.sizeDelta = key == null ? new Vector2(240f, 120f) : new Vector2(420f, 100f);
+        rt.sizeDelta = new Vector2(360f, 120f);
         go.GetComponent<Image>().color = new Color(1f, 0.38f, 0f);
 
         GameObject textGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
@@ -74,12 +72,17 @@ public static class LocalizationBoot
 
         TMP_Text label = textGo.GetComponent<TMP_Text>();
         label.font = menu.bestScoreLabel.font;
-        label.fontSize = key == null ? 44f : 30f;
+        label.fontSize = key == null ? 44f : 26f;
         label.color = Color.white;
         label.alignment = TextAlignmentOptions.Center;
         label.raycastTarget = false;
         Loc.Fit(label);
-        if (key != null) textGo.AddComponent<LocalizedText>().Init(key);
+        if (key != null)
+        {
+            label.textWrappingMode = TextWrappingModes.Normal;            // длинное название политики — в две строки
+            label.margin = new Vector4(12f, 6f, 12f, 6f);
+            textGo.AddComponent<LocalizedText>().Init(key);
+        }
         else label.text = Loc.ButtonName;
 
         Button button = go.GetComponent<Button>();
@@ -89,5 +92,6 @@ public static class LocalizationBoot
             if (key == null) label.text = Loc.ButtonName;
         });
         AudioManager.AddClick(button);
+        return go.transform;
     }
 }
