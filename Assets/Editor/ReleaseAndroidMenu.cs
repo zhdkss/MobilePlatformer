@@ -36,6 +36,7 @@ public static class ReleaseAndroidMenu
         object settings = load.Invoke(null, null);
         type.GetProperty("GoogleMobileAdsAndroidAppId").SetValue(settings, AdIds.AndroidAppId);
         EditorUtility.SetDirty((UnityEngine.Object)settings);
+        AssetDatabase.SaveAssets();                                     // иначе после перезапуска Unity ID пропадает
         Debug.Log("AdMob Android App ID set to the Google TEST id.");
     }
 }
