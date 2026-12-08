@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 // Лёгкая полировка интерфейса во всех сценах, без правки самих сцен:
 //  - тёмная подложка под ползунками громкости и рекордом в главном меню (читаются на любом фоне);
-//  - обводка у надписей HUD (таймер, камни, счёт), чтобы их было видно на светлом небе;
+//  (обводку у HUD убрали: у пиксельного шрифта с несколькими атласами она портила буквы таймера);
 //  - кнопки чуть "проседают" при нажатии;
 //  - панели (выбор уровня, подтверждение, пауза) плавно появляются.
 public static class UIPolish
@@ -31,7 +31,6 @@ public static class UIPolish
     {
         MainMenuController menu = Object.FindAnyObjectByType<MainMenuController>();
         if (menu != null) PolishMenu(menu);
-        else OutlineHud();
 
         foreach (Button b in Object.FindObjectsByType<Button>(FindObjectsInactive.Include))
             if (b.GetComponent<ButtonPress>() == null) b.gameObject.AddComponent<ButtonPress>();
@@ -99,17 +98,6 @@ public static class UIPolish
         img.color = Backing;
         img.raycastTarget = false;
         return rt;
-    }
-
-    // Белые надписи в уровне получают тёмную обводку (кнопки не трогаем)
-    static void OutlineHud()
-    {
-        foreach (TMP_Text t in Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Include))
-        {
-            if (t.GetComponentInParent<Button>(true) != null) continue;
-            t.outlineWidth = 0.18f;
-            t.outlineColor = new Color32(31, 42, 55, 255);
-        }
     }
 
     static void AddFade(GameObject panel)

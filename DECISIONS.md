@@ -143,3 +143,4 @@ What I asked the AI agent, what went wrong, what I changed and why.
 - Player collider shrunk to 0.85x1.2 (was 1.33x1.33) so the character fits through a one-tile gap; the boss now stops at walls instead of sliding through them (Boss.cs raycast).
 
 - 2026-12-09  UI polish by code (`UIPolish`): dark backing under the volume sliders and best score, dark outline on HUD texts, buttons shrink a little when pressed, panels fade in over 0.15 s. Sliders went back to the bottom-left because they were invisible on the white clouds.
+- 2026-12-09  Removed the HUD text outline again: on the phone the timer showed broken letters, because the outline makes a new material for the pixel font that does not see its second atlas. Tested the new APK on a second phone (Samsung Galaxy S24 FE): 60 FPS.

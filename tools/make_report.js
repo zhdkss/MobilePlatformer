@@ -225,7 +225,7 @@ children.push(new Paragraph({ spacing: { after: 120 }, children: [] }));
 children.push(table([3200, 3219, 3219], [
   ['Phone', 'Model', 'Average FPS'],
   ['Phone 1 (mine)', 'vivo V2237 (Android 15)', '54–58 (in-game FPS counter)'],
-  ['Phone 2 (friend)', '______', '______'],
+  ['Phone 2', 'Samsung Galaxy S24 FE, SM-S721B (Android 17)', '60 (in-game FPS counter)'],
 ]));
 children.push(...shot('profiler_before', 'Profiler before pooling: GC Alloc on every shot'));
 children.push(...shot('profiler_after', 'Profiler after pooling: 0 B per shot'));

@@ -186,7 +186,7 @@ s.addNotes('Ads use only Google test IDs. The banner is only in the menu, inters
 
 // ---------- 8. Part B ----------
 s = content('Part B — a signed build that runs smoothly', 'Release sprint');
-const perf = [['54–58', 'FPS on my vivo V2237'], ['0 B', 'GC Alloc per shot with pooling'], ['ARM64', 'IL2CPP · Android 8.0+']];
+const perf = [['54–60', 'FPS on vivo V2237 and Galaxy S24 FE'], ['0 B', 'GC Alloc per shot with pooling'], ['ARM64', 'IL2CPP · Android 8.0+']];
 perf.forEach(([n, l], i) => {
   const x = 0.5 + i * 3.08;
   card(s, x, 1.25, 2.85, 1.5);
