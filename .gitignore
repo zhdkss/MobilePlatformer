@@ -114,3 +114,6 @@ InitTestScene*.unity*
 *.p12
 keystore.properties
 signing.properties
+
+# screen recordings for the proof are uploaded separately
+proof/*.mp4
