@@ -10,7 +10,7 @@ public class BossStats : ScriptableObject
     public float moveSpeed = 0.55f;              // рад/с: один проход через арену ≈ 6 с
     public float moveRange = 6.5f;               // половина ширины полёта
     public float verticalRange = 2.2f;           // насколько поднимается и опускается
-    public float hoverHeight = 3.3f;             // центр полёта над точкой появления
+    public float hoverHeight = 2.7f;             // центр полёта над точкой появления
     public float enragedSpeedMultiplier = 1.5f;  // вторая фаза летает быстрее
 
     [Header("Стрельба")]

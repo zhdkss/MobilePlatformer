@@ -16,7 +16,7 @@ MonoBehaviour:
   moveSpeed: 0.55
   moveRange: 6.5
   verticalRange: 2.2
-  hoverHeight: 3.3
+  hoverHeight: 2.7
   enragedSpeedMultiplier: 1.5
   windUpTime: 0.5
   fireballSpeed: 5
