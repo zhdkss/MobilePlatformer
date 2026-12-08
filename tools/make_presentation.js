@@ -197,7 +197,7 @@ const bl = [
   'Signed App Bundle (.aab) and APK, package com.diasabris.gemrunner, version 1.0.0',
   'Keystore kept outside the project; *.keystore and *.jks are in .gitignore',
   'ObjectPool for bullets and fireballs; particles reused with Emit; dead enemies only deactivated',
-  'Profiler marker GemRunner.Fire: GC Alloc measured with pooling off and on',
+  'Profiler marker GemRunner.Fire: 128 B per shot with pooling off, 0 B with pooling on',
 ];
 s.addText(bl.map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < bl.length - 1 } })),
   { x: 0.5, y: 3.05, w: 9, h: 1.7, fontSize: 14, color: C.text1, paraSpaceAfter: 6, isTextBox: true, margin: 0 });

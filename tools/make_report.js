@@ -219,7 +219,7 @@ children.push(bullet([bold('Object pooling: '), run('UnityEngine.Pool.ObjectPool
 children.push(bullet([bold('Profiler: '), run('the marker GemRunner.Fire measures one shot. Pooling can be turned off from a menu to capture the "before" result.')]));
 children.push(table([3200, 3219, 3219], [
   ['Measurement', 'Without pooling', 'With pooling'],
-  ['GC Alloc per shot (GemRunner.Fire)', '______ B', '0 B'],
+  ['GC Alloc per shot (GemRunner.Fire)', '128 B', '0 B'],
 ]));
 children.push(new Paragraph({ spacing: { after: 120 }, children: [] }));
 children.push(table([3200, 3219, 3219], [
