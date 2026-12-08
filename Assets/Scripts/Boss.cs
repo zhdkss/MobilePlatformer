@@ -108,7 +108,9 @@ public class Boss : MonoBehaviour
 
     void Fire(Vector2 dir, float speed)
     {
-        Pool.Fire(fireballPrefab, firePoint.position, dir * speed, stats.fireballLife);
+        GameObject ball = Pool.Fire(fireballPrefab, firePoint.position, dir * speed, stats.fireballLife);
+        // босс летает над платформами: его шары не разбиваются о тайлы, а пролетают насквозь
+        if (ball != null && ball.TryGetComponent(out Hazard h)) h.passThroughGround = true;
     }
 
     public void TakeHit()

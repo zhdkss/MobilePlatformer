@@ -40,7 +40,7 @@ public static class Pool
     }
 
     // Выстрел: позиция, скорость, время жизни
-    public static void Fire(GameObject prefab, Vector3 position, Vector2 velocity, float life)
+    public static GameObject Fire(GameObject prefab, Vector3 position, Vector2 velocity, float life)
     {
         using (FireMarker.Auto())
         {
@@ -49,12 +49,13 @@ public static class Pool
                 GameObject go = Object.Instantiate(prefab, position, Quaternion.identity);
                 go.GetComponent<Rigidbody2D>().linearVelocity = velocity;
                 Object.Destroy(go, life);
-                return;
+                return go;
             }
 
             PooledObject item = Take(prefab, position);
             item.SetLife(life);
             if (item.Body != null) item.Body.linearVelocity = velocity;
+            return item.gameObject;
         }
     }
 
