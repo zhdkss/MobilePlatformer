@@ -88,7 +88,7 @@ s.addNotes('Hello. My project is Gem Runner, a 2D pixel-art platformer for Andro
 // ---------- 2. The game in numbers ----------
 pres.addSection({ title: 'The game' });
 s = content('Collect gems, beat the boss', 'The game');
-const stats = [['3', 'hand-made levels'], ['5', 'enemy types incl. boss'], ['3', 'languages: kk · ru · en'], ['46', 'C# scripts']];
+const stats = [['3', 'hand-made levels'], ['5', 'enemy types incl. boss'], ['3', 'languages: kk · ru · en'], ['51', 'C# scripts']];
 stats.forEach(([n, l], i) => {
   const x = 0.5 + i * 2.3;
   card(s, x, 1.3, 2.05, 1.6);
@@ -103,7 +103,7 @@ text(s, [
   { text: 'Tech: ', options: { bold: true } },
   { text: 'Unity 6.6, 2D URP, Input System, ScriptableObjects, JSON saves, AdMob, IL2CPP · ARM64.' },
 ], { x: 0.5, y: 4.15, w: 9, h: 0.5, fontSize: 15 });
-s.addNotes('In numbers: three levels, four normal enemy types plus a boss, three languages and forty-six scripts. The core loop is simple: run, jump, collect gems, deal with enemies and reach the exit.');
+s.addNotes('In numbers: three levels, four normal enemy types plus a boss, three languages and fifty-one scripts. The core loop is simple: run, jump, collect gems, deal with enemies and reach the exit.');
 
 // ---------- 3. Gameplay ----------
 s = content('Touch controls made for a phone', 'The game');
