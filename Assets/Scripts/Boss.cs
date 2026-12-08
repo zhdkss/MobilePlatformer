@@ -2,84 +2,138 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-
+// Босс третьего уровня. Летает над ареной по «восьмёрке» (вверх-вниз и влево-вправо),
+// поэтому игроку нужно забираться на платформы, чтобы попасть в него горизонтальной пулей.
+// Фаза 1: прицельный огненный шар, каждая третья атака — веер из трёх.
+// Фаза 2 (меньше половины HP): летает быстрее, стреляет веером, каждая третья атака — кольцо шаров.
 public class Boss : MonoBehaviour
 {
-    public BossStats stats;            // числа баланса босса
+    public BossStats stats;
     public Slider hpBar;
     public GameObject fireballPrefab;
     public Transform firePoint;
     public Transform player;
 
     int hp;
-    float startX;
-
+    bool enraged;
+    float phase;                 // накопленный угол траектории (скорость меняется без рывков)
+    float introTimer;            // первые секунды босс плавно поднимается с земли на траекторию
+    Vector3 spawnPos;
+    Vector2 center;
     SpriteRenderer sr;
+
+    const float IntroTime = 1.5f;
 
     void Start()
     {
-        startX = transform.position.x;
+        spawnPos = transform.position;
+        // стартуем в правой точке восьмёрки: sin(π/2) = 1
+        phase = Mathf.PI / 2f;
+        center = new Vector2(spawnPos.x - stats.moveRange, spawnPos.y + stats.hoverHeight);
         hp = stats.maxHp;
         sr = GetComponent<SpriteRenderer>();
+        if (sr == null) sr = GetComponentInChildren<SpriteRenderer>();
         hpBar.value = 1f;
+        firePoint.localPosition = new Vector3(0f, 0.5f, 0f);   // спрайт симметричный: стреляем из центра тела
         StartCoroutine(AttackLoop());
     }
-    
+
     void Update()
     {
-        // босс ходит влево-вправо вокруг стартовой точки
-        float x = startX + Mathf.Sin(Time.time * stats.moveSpeed) * stats.moveRange;
-        // стены арены и защитная стена: босс упирается в них, а не проходит насквозь
-        float dx = x - transform.position.x;
-        if (Mathf.Abs(dx) > 0.0001f)
-        {
-            Vector2 dir = new Vector2(Mathf.Sign(dx), 0f);
-            Vector2 center = (Vector2)transform.position + Vector2.up * 0.5f;
-            int ground = LayerMask.GetMask("Ground");
-            if (Physics2D.Raycast(center, dir, bodyHalfWidth + Mathf.Abs(dx), ground)) return;
-        }
-        transform.position = new Vector3(x, transform.position.y, 0);
-    }
+        float speed = enraged ? stats.moveSpeed * stats.enragedSpeedMultiplier : stats.moveSpeed;
+        phase += speed * Time.deltaTime;
 
-    public float bodyHalfWidth = 1.2f;   // полуширина босса для проверки стен
+        // Фигура Лиссажу 1:2 — восьмёрка: по вертикали в два раза чаще, чем по горизонтали
+        Vector3 target = new Vector3(
+            center.x + Mathf.Sin(phase) * stats.moveRange,
+            center.y + Mathf.Sin(phase * 2f) * stats.verticalRange,
+            0f);
+
+        if (introTimer < IntroTime)
+        {
+            introTimer += Time.deltaTime;
+            float k = Mathf.SmoothStep(0f, 1f, introTimer / IntroTime);
+            target = Vector3.Lerp(spawnPos, target, k);
+        }
+        transform.position = target;
+    }
 
     IEnumerator AttackLoop()
     {
+        yield return new WaitForSeconds(IntroTime + 0.5f);
+        int count = 0;
         while (hp > 0)
         {
-            // Вторая фаза: ниже половины HP стреляет чаще
-            float delay = hp > stats.maxHp / 2 ? stats.shootDelay : stats.enragedShootDelay;
+            count++;
             sr.color = Color.red;
-            GameAudio.Play(Sfx.WindUp);              // предупреждение перед выстрелом
+            GameAudio.Play(Sfx.WindUp);
             yield return new WaitForSeconds(stats.windUpTime);
             sr.color = Color.white;
-            Shoot();
-            yield return new WaitForSeconds(delay);
+            if (hp <= 0) yield break;
+
+            if (!enraged)
+            {
+                if (count % 3 == 0) Spread(3, stats.spreadAngle);
+                else Spread(1, 0f);
+            }
+            else
+            {
+                if (count % 3 == 0) Ring(stats.ringCount);
+                else Spread(3, stats.spreadAngle);
+            }
+
+            yield return new WaitForSeconds(enraged ? stats.enragedShootDelay : stats.shootDelay);
         }
     }
 
-    void Shoot()
+    // n шаров веером вокруг направления на игрока
+    void Spread(int n, float angleStep)
     {
-        Vector2 dir = (player.position - firePoint.position).normalized;
-        Pool.Fire(fireballPrefab, firePoint.position, dir * stats.fireballSpeed, stats.fireballLife);
+        Vector2 aim = (player.position - firePoint.position).normalized;
+        float start = -angleStep * (n - 1) / 2f;
+        for (int i = 0; i < n; i++)
+            Fire(Quaternion.Euler(0, 0, start + angleStep * i) * aim, stats.fireballSpeed);
+    }
+
+    // кольцо медленных шаров во все стороны
+    void Ring(int n)
+    {
+        float offset = Random.Range(0f, 360f / n);
+        for (int i = 0; i < n; i++)
+        {
+            float a = (offset + 360f / n * i) * Mathf.Deg2Rad;
+            Fire(new Vector2(Mathf.Cos(a), Mathf.Sin(a)), stats.fireballSpeed * 0.7f);
+        }
+    }
+
+    void Fire(Vector2 dir, float speed)
+    {
+        Pool.Fire(fireballPrefab, firePoint.position, dir * speed, stats.fireballLife);
     }
 
     public void TakeHit()
     {
+        if (hp <= 0) return;
         hp--;
         GameAudio.Play(Sfx.BossHit);
         Juice.Burst(Fx.BossHit, transform.position);
-        Juice.Flash(sr != null ? sr : GetComponentInChildren<SpriteRenderer>());
+        Juice.Flash(sr);
         Juice.Shake(true);
         Juice.HitStop();
         hpBar.value = (float)hp / stats.maxHp;
+
+        if (!enraged && hp <= stats.maxHp / 2)
+        {
+            enraged = true;                              // вторая фаза: сильнее тряска и вспышка
+            Juice.Burst(Fx.BossHit, transform.position + Vector3.up * 2f);
+            Juice.Shake(true);
+        }
+
         if (hp <= 0)
         {
-            // победа над боссом = уровень пройден: рекорд и сохранение в LevelManager
+            StopAllCoroutines();
             if (LevelManager.Instance != null) LevelManager.Instance.Complete();
             else SceneLoader.LoadNext();
         }
-
     }
-
 }

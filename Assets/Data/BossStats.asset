@@ -12,11 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ed83b6226b64174da377340f0d9cb4e, type: 3}
   m_Name: BossStats
   m_EditorClassIdentifier: Assembly-CSharp::BossStats
-  maxHp: 5
-  moveSpeed: 15
-  moveRange: 3
-  windUpTime: 0.4
-  fireballSpeed: 6
+  maxHp: 12
+  moveSpeed: 0.55
+  moveRange: 6.5
+  verticalRange: 2.2
+  hoverHeight: 3.3
+  enragedSpeedMultiplier: 1.5
+  windUpTime: 0.5
+  fireballSpeed: 5
   fireballLife: 4
-  shootDelay: 2
-  enragedShootDelay: 1
+  shootDelay: 1.8
+  enragedShootDelay: 1.2
+  spreadAngle: 18
+  ringCount: 8
