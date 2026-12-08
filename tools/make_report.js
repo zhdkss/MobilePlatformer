@@ -162,7 +162,7 @@ children.push(table([1700, 1900, 1300, 1300, 3438], [
   ['Level', 'Theme', 'Time', 'Gems to exit', 'Highlights'],
   ['1', 'Green Hills', '120 s', '10', 'Stairs, a floating platform, a moving platform over a pit, walkers and a patroller'],
   ['2', 'Danger Zone', '150 s', '12', 'High and low routes, a 6-tile pit with a moving platform, charger, shooter, patroller, spikes'],
-  ['3', 'Boss Arena', '180 s', '—', 'Walled arena with cover blocks; boss with 5 HP and a second, faster phase'],
+  ['3', 'Boss Arena', '180 s', '—', '3-tier arena; flying boss (figure-8 path) with 12 HP; phase 2: faster, spread and ring attacks'],
 ]));
 children.push(...shot('level1', 'Level 1 — Green Hills: gem arc over a pit, a floating platform and a patroller'));
 children.push(...shot('stairs', 'Level 1 — stairs to a terrace with a walker'));

@@ -124,7 +124,7 @@ s.addNotes('The game uses on-screen controls: a joystick on the left, fire and j
 s = content('Three levels built in the Tilemap', 'The game');
 const lv = [['level1', '1 · Green Hills', '10 gems · 120 s', 'Gem arcs over pits, stairs, moving platform, walkers and a patroller'],
   ['level2', '2 · Danger Zone', '12 gems · 150 s', 'High and low routes, 6-tile pit with a moving platform, charger, shooter'],
-  ['boss', '3 · Boss Arena', 'Boss · 180 s', 'Walled arena with cover blocks; boss gets faster below 50 % HP']];
+  ['boss', '3 · Boss Arena', 'Boss · 180 s', '3-tier arena; flying boss, 12 HP; phase 2 adds spread and ring attacks']];
 lv.forEach(([img, t, m, d], i) => {
   const x = 0.5 + i * 3.08;
   shot(s, img, x, 1.2, 2.85, 2.85 * 576 / 1280, 'level ' + (i + 1));
