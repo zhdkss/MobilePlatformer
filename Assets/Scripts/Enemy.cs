@@ -10,7 +10,7 @@ public class Enemy : MonoBehaviour
     public float bodyHalfWidth = 0.7f;
     public float bodyCenterY = 0.65f;
 
-    float startX, targetX;
+    float startX;
     int dir = 1;
     LayerMask ground;
 

@@ -141,3 +141,5 @@ What I asked the AI agent, what went wrong, what I changed and why.
   cliff ahead, and uses the body width and the step length. Patroller, its lunge and Charger use it.
 
 - Player collider shrunk to 0.85x1.2 (was 1.33x1.33) so the character fits through a one-tile gap; the boss now stops at walls instead of sliding through them (Boss.cs raycast).
+
+- 2026-12-09  UI polish by code (`UIPolish`): dark backing under the volume sliders and best score, dark outline on HUD texts, buttons shrink a little when pressed, panels fade in over 0.15 s. Sliders went back to the bottom-left because they were invisible on the white clouds.
